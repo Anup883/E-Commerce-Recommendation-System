@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Your Cart</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+</head>
+<body class="bg-light">
+<div class="container mt-5">
+    <h2 class="text-center mb-4">🛒 Your Cart</h2>
+
+    {% if cart_items %}
+    <div class="row">
+        {% for item in cart_items %}
+        <div class="col-md-3 mb-4 text-center">
+            <div class="card shadow-sm" style="border-radius:15px;">
+                <img src="{{ item.image }}" class="card-img-top" alt="Product"
+                     style="height:200px; width:200px; object-fit:cover; margin:auto; padding-top:10px;">
+                <div class="card-body">
+                    <h5 class="card-title">{{ item.name }}</h5>
+                    <p class="text-success font-weight-bold">₹{{ item.price }}</p>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    <hr>
+    <h4 class="text-right">Total: ₹{{ total }}</h4>
+    {% else %}
+    <h5 class="text-center text-muted">Your cart is empty.</h5>
+    {% endif %}
+
+    <div class="text-center mt-4">
+        <a href="{{ url_for('index') }}" class="btn btn-primary">Continue Shopping</a>
+    </div>
+</div>
+</body>
+</html>
